@@ -1,36 +1,37 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Change Radar
 
-## Getting Started
+External change intelligence for small Shopify merchants shipping physical goods.
 
-First, run the development server:
+## Local Development
+
+Requires **Node.js 24+** (uses built-in `node:sqlite`).
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open `http://localhost:3000`. In non-production mode (`ENABLE_DEMO_MODE` unset), demo merchant (`demo@merchant.test`) and operator (`operator@changeradar.test`) workspaces are available from `/login`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Tests & Build
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm test
+npm run lint
+npm run build
+```
 
-## Learn More
+## Production Deployment (Railway / Render / Fly.io)
 
-To learn more about Next.js, take a look at the following resources:
+Because Change Radar stores state in SQLite (`data/change-radar.db`), deploy to a host with a **persistent disk/volume** (do not deploy as-is to ephemeral serverless filesystems).
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+1. Push repository to GitHub.
+2. Create a Node 24+ web service:
+   - **Build command:** `npm run build`
+   - **Start command:** `npm run start`
+   - **Health check path:** `/api/health`
+3. Mount a persistent volume (e.g. `/app/data`) and set `DATA_DIR=/app/data`.
+4. Set environment variables from `.env.example` (`ENABLE_DEMO_MODE=false`, `OPERATOR_EMAIL`, `OPERATOR_PASSWORD`, `RESEND_API_KEY`, `EMAIL_FROM`, `CRON_SECRET`).
+5. Schedule HTTP `POST` calls with `Authorization: Bearer <CRON_SECRET>`:
+   - Every 4 hours: `/api/cron/check-sources`
+   - Weekly (e.g. Tuesday morning): `/api/cron/send-digests`
