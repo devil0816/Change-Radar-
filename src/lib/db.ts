@@ -278,6 +278,36 @@ function seedIfEmpty(db: DatabaseSync): void {
   const daysAgo = (d: number) =>
     new Date(Date.now() - d * 24 * 60 * 60 * 1000).toISOString();
 
+  // Verified real carrier notice: USPS 2026-2027 temporary peak-season price change
+  insertAlert.run(
+    "alt_usps_peak_2026",
+    "usps",
+    "USPS temporary peak-season parcel rates active through January 17, 2027",
+    "action_needed",
+    "confirmed",
+    "Oct 4, 2026 – Jan 17, 2027 (12 a.m. CT)",
+    JSON.stringify([
+      "USPS implemented temporary peak-season price increases on retail and commercial domestic parcels—including USPS Ground Advantage, Priority Mail, Priority Mail Express, and Parcel Select—effective October 4, 2026 through January 17, 2027.",
+      "Standard mailing services such as First-Class Mail letters/stamps were not affected by the temporary holiday adjustment.",
+    ]),
+    "You selected USPS and Domestic US shipping in your store profile.",
+    "If you offer flat-rate or free shipping on Ground Advantage or Priority Mail parcels (< 10 lb), shipping margins stay slightly compressed until temporary rates end and 2027 base rates transition on Jan 17, 2027.",
+    JSON.stringify([
+      "Compare actual label costs on your top 5 SKUs in Shopify Shipping or Pirate Ship right now.",
+      "Schedule a check on January 17, 2027 to update free-shipping thresholds when peak rates expire and 2027 rates take effect.",
+    ]),
+    JSON.stringify(["domestic_us", "domestic_and_intl"]),
+    JSON.stringify(["light_under_1lb", "standard_1_10lb", "heavy_over_10lb"]),
+    "USPS Postal Explorer — Price Change",
+    "https://pe.usps.com/PriceChange",
+    "Temporary peak-season price adjustments apply to retail and commercial domestic competitive parcels (USPS Ground Advantage, Priority Mail, Priority Mail Express, Parcel Select) from Oct. 4, 2026 at 12 a.m. CT through Jan. 17, 2027 at 12 a.m. CT.",
+    daysAgo(0),
+    0,
+    "published",
+    daysAgo(0),
+    daysAgo(0)
+  );
+
   // Sample 1: Carrier Pricing / Service Term Change (Illustrative)
   insertAlert.run(
     "alt_sample_ups_surcharge",

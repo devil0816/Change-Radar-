@@ -1,12 +1,21 @@
 "use client";
 
-import { useState } from "react";
+import { Suspense, useState } from "react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import { Radar } from "lucide-react";
 
-export default function SignupPage() {
+function SignupForm() {
   const router = useRouter();
+  const searchParams = useSearchParams();
+  const selectedPlan = searchParams.get("plan");
+  const planLabel =
+    selectedPlan === "growth"
+      ? "Growth trial ($49/mo after 14 days · no card required)"
+      : selectedPlan === "starter"
+      ? "Starter trial ($19/mo after 14 days · no card required)"
+      : "14-day free trial · no credit card required";
+
   const [storeName, setStoreName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -38,19 +47,26 @@ export default function SignupPage() {
   return (
     <div className="min-h-screen flex items-center justify-center bg-slate-50 px-4 py-12">
       <div className="w-full max-w-md rounded-2xl border border-slate-200 bg-white p-8 shadow-sm">
-        <Link href="/" className="inline-flex items-center gap-2 font-semibold text-slate-900 mb-6">
+        <Link
+          href="/"
+          className="inline-flex items-center gap-2 font-semibold text-slate-900 mb-6"
+        >
           <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-slate-900 text-white">
             <Radar className="h-4 w-4" />
           </span>
           <span>Change Radar</span>
         </Link>
 
+        <div className="mb-3 inline-flex rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-0.5 text-xs font-medium text-emerald-800">
+          {planLabel}
+        </div>
+
         <h1 className="text-xl font-bold text-slate-900">
           Create your store radar
         </h1>
         <p className="mt-1 text-sm text-slate-600">
-          Next: 4 quick questions to tailor alerts to your carriers and package
-          sizes.
+          Next: pick your carriers and package weight ranges in a 90-second
+          setup (no Shopify OAuth required).
         </p>
 
         {error && (
@@ -120,5 +136,13 @@ export default function SignupPage() {
         </p>
       </div>
     </div>
+  );
+}
+
+export default function SignupPage() {
+  return (
+    <Suspense fallback={<div className="min-h-screen bg-slate-50" />}>
+      <SignupForm />
+    </Suspense>
   );
 }
