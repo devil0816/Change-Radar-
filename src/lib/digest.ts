@@ -105,7 +105,7 @@ async function sendViaResend(params: {
   }
 
   const from =
-    process.env.EMAIL_FROM?.trim() || "Change Radar <alerts@changeradar.co>";
+    process.env.EMAIL_FROM?.trim() || "Change Radar <alerts@changeradar.online>";
 
   try {
     const res = await fetch("https://api.resend.com/emails", {

@@ -63,6 +63,9 @@ export default function HomePage() {
           </div>
 
           <nav className="hidden md:flex items-center gap-6 text-sm font-medium text-slate-600">
+            <a href="#how-it-works" className="hover:text-slate-900">
+              How it works
+            </a>
             <a href="#services" className="hover:text-slate-900">
               Covered Services
             </a>
@@ -230,6 +233,66 @@ export default function HomePage() {
                     <ExternalLink className="h-3 w-3" />
                   </a>
                 </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* How It Works (3-Step Flow) */}
+        <section
+          id="how-it-works"
+          className="border-t border-slate-200 bg-slate-50 py-14"
+        >
+          <div className="mx-auto max-w-6xl px-4 sm:px-6">
+            <div className="max-w-2xl">
+              <h2 className="text-2xl font-bold text-slate-900">
+                How Change Radar works
+              </h2>
+              <p className="mt-2 text-sm text-slate-600">
+                Set up in 90 seconds without connecting your Shopify store.
+              </p>
+            </div>
+
+            <div className="mt-8 grid gap-6 md:grid-cols-3">
+              <div className="rounded-2xl border border-slate-200 bg-white p-6">
+                <div className="inline-flex h-7 w-7 items-center justify-center rounded-full bg-slate-900 text-xs font-bold text-white">
+                  1
+                </div>
+                <h3 className="mt-4 text-base font-semibold text-slate-900">
+                  Choose your services
+                </h3>
+                <p className="mt-2 text-sm text-slate-600 leading-relaxed">
+                  Pick the shipping carriers, sales channels, and package weight
+                  ranges (&lt; 1 lb, 1–10 lb, &gt; 10 lb) your store uses.
+                </p>
+              </div>
+
+              <div className="rounded-2xl border border-slate-200 bg-white p-6">
+                <div className="inline-flex h-7 w-7 items-center justify-center rounded-full bg-slate-900 text-xs font-bold text-white">
+                  2
+                </div>
+                <h3 className="mt-4 text-base font-semibold text-slate-900">
+                  We monitor official sources
+                </h3>
+                <p className="mt-2 text-sm text-slate-600 leading-relaxed">
+                  We watch official carrier rate notices, service alerts, and
+                  seller policy updates—preserving the source link and excerpt
+                  for every change.
+                </p>
+              </div>
+
+              <div className="rounded-2xl border border-slate-200 bg-white p-6">
+                <div className="inline-flex h-7 w-7 items-center justify-center rounded-full bg-emerald-700 text-xs font-bold text-white">
+                  3
+                </div>
+                <h3 className="mt-4 text-base font-semibold text-slate-900">
+                  Get plain-English alerts
+                </h3>
+                <p className="mt-2 text-sm text-slate-600 leading-relaxed">
+                  Receive focused digests (and instant alerts for urgent
+                  disruptions) explaining what changed, how it affects your
+                  profile, and what to check next.
+                </p>
               </div>
             </div>
           </div>
@@ -417,12 +480,16 @@ export default function HomePage() {
         >
           <div className="mx-auto max-w-4xl px-4 sm:px-6">
             <div className="text-center mb-10">
+              <div className="inline-flex items-center rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-800 mb-3">
+                14-day free trial · No credit card required
+              </div>
               <h2 className="text-2xl font-bold text-slate-900">
                 Simple pricing for lean stores
               </h2>
-              <p className="mt-2 text-sm text-slate-600">
-                14-day free trial with no credit card required. Catching one
-                hidden surcharge or payout hold pays for a year.
+              <p className="mt-2 text-sm text-slate-600 max-w-2xl mx-auto">
+                Small carrier changes add up quickly—for example, a{" "}
+                <strong>$0.50 surcharge across 1,000 orders is $500</strong>,
+                more than two years of the Starter plan.
               </p>
             </div>
 
@@ -440,28 +507,36 @@ export default function HomePage() {
                     For solo Shopify founders watching their core carriers.
                   </p>
                   <ul className="mt-5 space-y-2.5 text-sm text-slate-700">
-                    <li className="flex items-center gap-2">
-                      <CheckCircle2 className="h-4 w-4 text-emerald-600 shrink-0" />
-                      Up to 4 monitored services
+                    <li className="flex items-start gap-2">
+                      <CheckCircle2 className="h-4 w-4 text-emerald-600 shrink-0 mt-0.5" />
+                      <span>
+                        <strong>Up to 4 providers</strong> from our 10-service
+                        catalog (e.g., USPS, UPS, Shopify, Shopify Payments)
+                      </span>
                     </li>
-                    <li className="flex items-center gap-2">
-                      <CheckCircle2 className="h-4 w-4 text-emerald-600 shrink-0" />
-                      Weekly digest + instant urgent alerts
+                    <li className="flex items-start gap-2">
+                      <CheckCircle2 className="h-4 w-4 text-emerald-600 shrink-0 mt-0.5" />
+                      <span>Weekly digest + instant urgent alerts</span>
                     </li>
-                    <li className="flex items-center gap-2">
-                      <CheckCircle2 className="h-4 w-4 text-emerald-600 shrink-0" />
-                      Full source evidence &amp; history archive
+                    <li className="flex items-start gap-2">
+                      <CheckCircle2 className="h-4 w-4 text-emerald-600 shrink-0 mt-0.5" />
+                      <span>Full source evidence &amp; history archive</span>
                     </li>
                   </ul>
                 </div>
 
-                <Link
-                  href="/signup?plan=starter"
-                  className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-lg border border-slate-900 bg-white px-4 py-2.5 text-sm font-semibold text-slate-900 hover:bg-slate-100"
-                >
-                  <span>Start 14-day free trial</span>
-                  <ArrowRight className="h-4 w-4" />
-                </Link>
+                <div className="mt-6">
+                  <Link
+                    href="/signup?plan=starter"
+                    className="inline-flex w-full items-center justify-center gap-2 rounded-lg border border-slate-900 bg-white px-4 py-2.5 text-sm font-semibold text-slate-900 hover:bg-slate-100"
+                  >
+                    <span>Start 14-day free trial</span>
+                    <ArrowRight className="h-4 w-4" />
+                  </Link>
+                  <p className="mt-2 text-center text-[11px] text-slate-500">
+                    No credit card required · Cancel anytime
+                  </p>
+                </div>
               </div>
 
               <div className="rounded-2xl border-2 border-slate-900 bg-white p-6 relative flex flex-col justify-between shadow-sm">
@@ -481,32 +556,51 @@ export default function HomePage() {
                     marketplaces.
                   </p>
                   <ul className="mt-5 space-y-2.5 text-sm text-slate-700">
-                    <li className="flex items-center gap-2">
-                      <CheckCircle2 className="h-4 w-4 text-emerald-600 shrink-0" />
-                      Unlimited monitored services in catalog
+                    <li className="flex items-start gap-2">
+                      <CheckCircle2 className="h-4 w-4 text-emerald-600 shrink-0 mt-0.5" />
+                      <span>
+                        <strong>All 10 providers</strong> in our catalog (plus
+                        new carriers/channels as added)
+                      </span>
                     </li>
-                    <li className="flex items-center gap-2">
-                      <CheckCircle2 className="h-4 w-4 text-emerald-600 shrink-0" />
-                      Daily or weekly digests + team routing
+                    <li className="flex items-start gap-2">
+                      <CheckCircle2 className="h-4 w-4 text-emerald-600 shrink-0 mt-0.5" />
+                      <span>Daily or weekly digests + team routing</span>
                     </li>
-                    <li className="flex items-center gap-2">
-                      <CheckCircle2 className="h-4 w-4 text-emerald-600 shrink-0" />
-                      Priority new carrier/marketplace requests
+                    <li className="flex items-start gap-2">
+                      <CheckCircle2 className="h-4 w-4 text-emerald-600 shrink-0 mt-0.5" />
+                      <span>Priority new carrier/marketplace requests</span>
                     </li>
                   </ul>
                 </div>
 
-                <Link
-                  href="/signup?plan=growth"
-                  className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-lg bg-slate-900 px-4 py-2.5 text-sm font-semibold text-white hover:bg-slate-800"
-                >
-                  <span>Start 14-day free trial</span>
-                  <ArrowRight className="h-4 w-4" />
-                </Link>
+                <div className="mt-6">
+                  <Link
+                    href="/signup?plan=growth"
+                    className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-slate-900 px-4 py-2.5 text-sm font-semibold text-white hover:bg-slate-800"
+                  >
+                    <span>Start 14-day free trial</span>
+                    <ArrowRight className="h-4 w-4" />
+                  </Link>
+                  <p className="mt-2 text-center text-[11px] text-slate-500">
+                    No credit card required · Cancel anytime
+                  </p>
+                </div>
               </div>
             </div>
 
-            <div className="mt-6 flex flex-wrap justify-center gap-4 text-xs text-slate-500">
+            <div className="mt-6 rounded-xl border border-slate-200 bg-slate-50 p-4 text-xs text-slate-600 leading-relaxed">
+              <strong className="text-slate-900">
+                What counts as one service?
+              </strong>{" "}
+              One provider from the catalog above equals 1 service—for example,{" "}
+              <strong>UPS = 1 service</strong> (covering UPS Ground, Air, and
+              surcharges together, not billed separately),{" "}
+              <strong>USPS = 1</strong>, <strong>Shopify = 1</strong>, and{" "}
+              <strong>Etsy = 1</strong>.
+            </div>
+
+            <div className="mt-4 flex flex-wrap justify-center gap-4 text-xs text-slate-500">
               <span className="inline-flex items-center gap-1">
                 <ShieldAlert className="h-3.5 w-3.5" />
                 Does not replace legal/tax advice or compute exact SKU
@@ -560,7 +654,10 @@ export default function HomePage() {
               </div>
               <p className="text-xs text-slate-500 max-w-md">
                 External change intelligence for small Shopify merchants
-                shipping physical goods.
+                shipping physical goods.{" "}
+                <span className="text-slate-600">
+                  changeradar.online · app.changeradar.online
+                </span>
               </p>
               <a
                 href={`mailto:${SITE_CONFIG.contactEmail}`}
@@ -572,6 +669,9 @@ export default function HomePage() {
             </div>
 
             <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-xs font-medium text-slate-600">
+              <a href="#how-it-works" className="hover:text-slate-900">
+                How it works
+              </a>
               <a href="#services" className="hover:text-slate-900">
                 Covered Services
               </a>

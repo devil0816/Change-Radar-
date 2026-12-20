@@ -1,5 +1,6 @@
 import crypto from "node:crypto";
 import { cookies } from "next/headers";
+import { connection } from "next/server";
 import { getDb, newId, rowToProfile, rowToUser } from "./db";
 import { hashPassword, verifyPassword } from "./password";
 import type { MerchantProfile, UserRecord } from "./types";
@@ -49,6 +50,7 @@ export async function getCurrentSession(): Promise<{
   user: UserRecord;
   profile: MerchantProfile;
 } | null> {
+  await connection();
   const cookieStore = await cookies();
   const token = cookieStore.get(SESSION_COOKIE)?.value;
   if (!token) return null;
