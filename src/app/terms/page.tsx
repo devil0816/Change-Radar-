@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowLeft, Radar } from "lucide-react";
+import { AlertTriangle, ArrowLeft, Radar } from "lucide-react";
 import { SITE_CONFIG } from "@/lib/siteConfig";
 
 export default function TermsPage() {
@@ -12,7 +12,7 @@ export default function TermsPage() {
             className="flex items-center gap-2 font-semibold text-slate-900"
           >
             <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-slate-900 text-white">
-              <Radar className="h-4 w-4" />
+              <Radar className="h-4 w-4" aria-hidden="true" />
             </span>
             <span>{SITE_CONFIG.productName}</span>
           </Link>
@@ -20,7 +20,7 @@ export default function TermsPage() {
             href="/"
             className="inline-flex items-center gap-1.5 text-sm font-medium text-slate-600 hover:text-slate-900"
           >
-            <ArrowLeft className="h-4 w-4" />
+            <ArrowLeft className="h-4 w-4" aria-hidden="true" />
             Back to home
           </Link>
         </div>
@@ -28,6 +28,21 @@ export default function TermsPage() {
 
       <main className="mx-auto max-w-3xl px-4 py-12 sm:px-6">
         <div className="rounded-2xl border border-slate-200 bg-white p-6 sm:p-10 space-y-6">
+          <div
+            role="note"
+            className="flex items-start gap-2.5 rounded-xl border border-amber-200 bg-amber-50 p-4 text-xs text-amber-900"
+          >
+            <AlertTriangle
+              className="h-4 w-4 shrink-0 text-amber-700 mt-0.5"
+              aria-hidden="true"
+            />
+            <div>
+              <strong>Draft notice:</strong> These Terms of Service are a
+              plain-English first draft written to match the current Change
+              Radar product. They need review by a lawyer before launch.
+            </div>
+          </div>
+
           <div>
             <h1 className="text-2xl font-bold text-slate-900">
               Terms of Service
@@ -40,48 +55,66 @@ export default function TermsPage() {
 
           <section className="space-y-2 text-sm text-slate-700 leading-relaxed">
             <h2 className="text-base font-semibold text-slate-900">
-              1. Early Access Service Scope
+              1. What Change Radar provides
             </h2>
             <p>
-              Change Radar monitors selected public carrier, platform, and
-              marketplace notices and translates them into concise operational
-              summaries. While we preserve source excerpts and direct links for
-              every alert, external providers may change terms or pages without
-              notice, and Change Radar does not guarantee 100% coverage of all
-              private, negotiated, or regional rate changes.
+              Change Radar monitors selected public pages and feeds for the
+              shipping carriers, sales channels, and payment providers in our
+              catalog, preserves source snapshots, and summarizes updates into
+              plain-English alerts. Third-party providers can change pages,
+              block automated checks, or issue private contract terms without
+              public notice, so Change Radar does not guarantee uninterrupted
+              monitoring or 100% coverage of every change.
             </p>
           </section>
 
           <section className="space-y-2 text-sm text-slate-700 leading-relaxed">
             <h2 className="text-base font-semibold text-slate-900">
-              2. Informational Use Only
+              2. Not legal, tax, or financial advice
             </h2>
             <p>
-              Alerts and suggested next steps are operational guidance for store
-              owners—not legal, tax, customs, or financial advice. Always review
-              the linked primary source before making pricing or compliance
-              decisions.
+              Alerts, impact estimates, and suggested next steps are provided
+              for general operational awareness only. They do not replace legal,
+              tax, customs, or accounting advice and do not compute exact
+              SKU-level profit and loss. Always verify the linked official
+              source before changing pricing, shipping rates, or store policies.
             </p>
           </section>
 
           <section className="space-y-2 text-sm text-slate-700 leading-relaxed">
             <h2 className="text-base font-semibold text-slate-900">
-              3. Free Trial &amp; Cancellation
+              3. Free trial, billing, and cancellation
             </h2>
             <p>
-              New accounts start with a 14-day free trial with no credit card
-              required. Paid plans (Starter and Growth) can be canceled anytime
-              with no long-term contracts.
+              You can sign up for a 14-day free trial without providing a
+              credit card. Automated billing is not yet enabled inside the
+              application; if we introduce paid subscriptions through a
+              third-party payment provider, we will ask you to opt in before
+              charging you. You may pause notifications anytime in Profile &amp;
+              Alerts or email us to cancel and delete your account.
             </p>
           </section>
 
           <section className="space-y-2 text-sm text-slate-700 leading-relaxed">
             <h2 className="text-base font-semibold text-slate-900">
-              4. Contact
+              4. Account responsibilities &amp; limitation of liability
             </h2>
             <p>
-              Questions about these terms? Reach{" "}
-              {SITE_CONFIG.founderName} at{" "}
+              You are responsible for keeping your login password secure and
+              providing accurate store profile selections. To the extent
+              permitted by law, Change Radar is provided &ldquo;as is&rdquo;
+              during early access without warranties of any kind, and we are not
+              liable for indirect losses, missed shipping surcharges, carrier
+              delays, or marketplace enforcement actions.
+            </p>
+          </section>
+
+          <section className="space-y-2 text-sm text-slate-700 leading-relaxed">
+            <h2 className="text-base font-semibold text-slate-900">
+              5. Contact
+            </h2>
+            <p>
+              Questions about these terms? Contact {SITE_CONFIG.founderName} at{" "}
               <a
                 href={`mailto:${SITE_CONFIG.contactEmail}`}
                 className="font-medium text-slate-900 underline"
